@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS learning</title>
+</head>
+<body style="background-color: #212121;">
+    <h1>WELCOME TO THE PROJECT</h1>
+    <button id="start"style="border-radius: 50px">start</button>
+    <button id="stop" style="border-radius: 50px" >stop</button>
+</body>
+  <script>
+    function randombg (){
+        const hex = "0123456789ABCDEF"
+        let  color = '#'
+    for(let i = 1; i <= 6; i++){
+        color += hex[parseInt(Math.random() * 16)];
+    }  
+    return color; 
+    }
+let id;    
+let changebgcolor = function (){
+    document.body.style.backgroundColor = randombg();
+}    
+const startchange = function (){
+    id =  setInterval(changebgcolor,1000)
+}
+const stopchange = function (){
+    clearInterval(id)
+    id = null;  
+}
+const start = document.querySelector("#start").
+addEventListener('click',startchange); 
+const stop = document.querySelector("#stop").
+addEventListener('click',stopchange); 
+  </script>
+</html>
